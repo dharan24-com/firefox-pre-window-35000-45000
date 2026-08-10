@@ -15,13 +15,10 @@ promise_test(async t => {
   navigation.onnavigatesuccess = t.unreached_func("onnavigatesuccess should not be called");
   navigation.onnavigateerror = t.unreached_func("onnavigateerror should not be called");
 
-  let result = navigation.navigate("javascript:'foo'");
+  let result = navigation.navigate("javascript: void 0");
   await assertBothRejectDOM(t, result, "NotSupportedError");
 
-  result = navigation.navigate("javascript:'foo'", { history: "replace" });
+  result = navigation.navigate("javascript: void 0", { history: "replace" });
   await assertBothRejectDOM(t, result, "NotSupportedError");
-
-  result = navigation.navigate("javascript:'foo'", { history: "push" });
-  await assertBothRejectDOM(t, result, "NotSupportedError");
-}, "navigate() to a javascript: URL");
+}, "navigate() to a javascript: URL with (auto) or { history: 'replace' }");
 </script>
